@@ -14,6 +14,7 @@
 
 ### 新增
 
+- tl_driver：新增 `rclcpp_components` 组件支持（插件名 `tl_driver::DriverNode`）；节点实现编入 `libtl_driver_component.so`，`tl_driver` 可执行文件保留，新增 `tl_driver_component.launch.py`（须用 `component_container_mt`）；组件模式下执行器由容器提供，`executor_threads` 仅普通节点模式生效。
 - 新增 10 款臂型：`tcb605lf`、`tcb605lvf`、`tcb605vf`、`tcb610f`、`tcb610vf`、`tcb705lf`、`tcb705lvf`、`tcb705vf`、`tcb710f`、`tcb710vf`。支持臂型由 14 款扩展到 **24 款**（6 轴 12 款 / 7 轴 12 款），`tl_description`（URDF/mesh/rviz/description launch）、`tl_driver`（config/launch）、`tl_moveit2_config`（MoveIt2 配置包）、`tl_gazebo`（模型描述/启动）、`tl_bringup`（一键启动）均已提供对应文件；启动命令形式不变，仍为 `ros2 launch tl_bringup tl_<arm_type>_bringup.launch.py`。
 - 新增：`tl_description` 的 `tl_description.launch.py arm_type:=<arm_type>` 与 `tl_driver` 的 `tl_driver.launch.py arm_type:=<arm_type>` 可选值扩展到 24 款，并按系列分组。
 
