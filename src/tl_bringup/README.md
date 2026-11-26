@@ -20,7 +20,7 @@ tl_bringup功能包为实现多个launch文件同时运行所设计的功能包�
 * 2.熟悉功能包中的文件构成及作用。
 * 3.熟悉功能包相关的话题，方便开发和使用
 ## tl_bringup功能包使用
-配置环境并完成连接后我们可以通过以下命令直接启动节点，运行tl_bringup功能包，在使用时需要将<arm_type>更换为实际的机械臂型号，可选择的机械臂型号有tcb605、tcb605f、tcb605l、tcb605lv、tcb605v、tcb610、tcb610v、tcb705、tcb705f、tcb705l、tcb705lv、tcb705v、tcb710、tcb710v。
+配置环境并完成连接后我们可以通过以下命令直接启动节点，运行tl_bringup功能包，在使用时需要将<arm_type>更换为实际的机械臂型号，可选择的机械臂型号有tcb605、tcb605f、tcb605l、tcb605lf、tcb605lv、tcb605lvf、tcb605v、tcb605vf、tcb610、tcb610f、tcb610v、tcb610vf、tcb705、tcb705f、tcb705l、tcb705lf、tcb705lv、tcb705lvf、tcb705v、tcb705vf、tcb710、tcb710f、tcb710v、tcb710vf。
 ```
 ros2 launch tl_bringup tl_<arm_type>_bringup.launch.py
 ```
