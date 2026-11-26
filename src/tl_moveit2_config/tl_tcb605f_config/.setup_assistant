@@ -1,7 +1,7 @@
 moveit_setup_assistant_config:
   urdf:
     package: tl_description
-    relative_path: urdf/tl_tcb605f.urdf
+    relative_path: urdf/tcb605f.urdf
   srdf:
     relative_path: config/tl_tcb605f.srdf
   package_settings:

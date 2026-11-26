@@ -16,7 +16,7 @@
 
 `tl_moveit2_config` 功能包集为实现 MoveIt2 控制天链（TianLian）机械臂的功能包集合，其主要作用为调用官方的 MoveIt2 框架，结合 `tl_description` 提供的 URDF 模型，生成适配于天链各型号机械臂的 MoveIt2 配置和启动文件。通过该功能包集可以实现 MoveIt2 控制虚拟机械臂和控制真实机械臂。
 
-目前支持的天链机械臂型号：tcb605、tcb605f、tcb605l、tcb605lv、tcb605v、tcb610、tcb610v、tcb705、tcb705f、tcb705l、tcb705lv、tcb705v、tcb710、tcb710v。
+目前支持的天链机械臂型号（共 24 款）：tcb605、tcb605f、tcb605l、tcb605lf、tcb605lv、tcb605lvf、tcb605v、tcb605vf、tcb610、tcb610f、tcb610v、tcb610vf、tcb705、tcb705f、tcb705l、tcb705lf、tcb705lv、tcb705lvf、tcb705v、tcb705vf、tcb710、tcb710f、tcb710v、tcb710vf。
 
 * 1.功能包使用。
 * 2.功能包架构说明。
@@ -297,4 +297,4 @@ A：在 `<arm>.ros2_control.xacro` 的 `TLHardwareInterface` 插件配置中添�
 
 **Q：真实硬件控制支持哪些臂型？**
 
-A：所有 14 种臂型均支持。6 轴系列（TCB605*/TCB610*）配置 6 个关节，7 轴系列（TCB705*/TCB710*）配置 7 个关节。各臂型的配置文件结构一致，区别仅在于关节数量和 SRDF 碰撞对。
+A：所有 24 种臂型均支持。6 轴系列（TCB605*/TCB610*）配置 6 个关节，7 轴系列（TCB705*/TCB710*）配置 7 个关节。各臂型的配置文件结构一致，区别仅在于关节数量和 SRDF 碰撞对。
