@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="tl_tcb710vf">
+  <link
+    name="link0">
+    <inertial>
+      <origin
+        xyz="-0.0026577 -0.00017281 0.044487"
+        rpy="0 0 0" />
+      <mass
+        value="0.64268" />
+      <inertia
+        ixx="0.0016186"
+        ixy="-5.6443E-06"
+        ixz="1.2193E-05"
+        iyy="0.0016605"
+        iyz="2.8692E-06"
+        izz="0.0017545" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link0.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.56863 0.59608 0.62353 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link0.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link1">
+    <inertial>
+      <origin
+        xyz="-3.9329E-07 -0.0020798 0.0042911"
+        rpy="0 0 0" />
+      <mass
+        value="3.7983" />
+      <inertia
+        ixx="0.008274"
+        ixy="1.3641E-07"
+        ixz="-4.4225E-08"
+        iyy="0.0082438"
+        iyz="0.00085244"
+        izz="0.0036189" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.56863 0.59608 0.62353 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="revolute">
+    <origin
+      xyz="-0.000927238572215281 0 0.12215"
+      rpy="0 0 0" />
+    <parent
+      link="link0" />
+    <child
+      link="link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.1329"
+      upper="3.1329"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link2">
+    <inertial>
+      <origin
+        xyz="-1.5125E-06 -0.0078308 -0.0046693"
+        rpy="0 0 0" />
+      <mass
+        value="3.7397" />
+      <inertia
+        ixx="0.0067274"
+        ixy="-5.9381E-07"
+        ixz="3.0548E-08"
+        iyy="0.0039572"
+        iyz="0.00026896"
+        izz="0.0061239" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.56863 0.59608 0.62353 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="0 0.00664999999999494 0.140849999999995"
+      rpy="-1.57079632679491 0 0" />
+    <parent
+      link="link1" />
+    <child
+      link="link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.3562"
+      upper="2.3562"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link3">
+    <inertial>
+      <origin
+        xyz="1.9024E-06 0.0060654 0.026747"
+        rpy="0 0 0" />
+      <mass
+        value="1.2761" />
+      <inertia
+        ixx="0.0051658"
+        ixy="-8.1599E-08"
+        ixz="-3.2054E-07"
+        iyy="0.0051338"
+        iyz="-0.00071965"
+        izz="0.0011797" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3"
+    type="revolute">
+    <origin
+      xyz="0 -0.160150000000011 -0.00665000000019616"
+      rpy="1.57079632679503 0 0" />
+    <parent
+      link="link2" />
+    <child
+      link="link3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.1329"
+      upper="3.1329"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link4">
+    <inertial>
+      <origin
+        xyz="0.022014 9.2457E-07 -0.00019653"
+        rpy="0 0 0" />
+      <mass
+        value="1.2111" />
+      <inertia
+        ixx="0.0011901"
+        ixy="2.5685E-08"
+        ixz="0.00017865"
+        iyy="0.0034551"
+        iyz="-8.7989E-09"
+        izz="0.0032967" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4"
+    type="revolute">
+    <origin
+      xyz="0 -0.00515 0.16035"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="link3" />
+    <child
+      link="link4" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-4.1364"
+      upper="0.9948"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link5">
+    <inertial>
+      <origin
+        xyz="-1.3539E-06 -0.0035351 -0.010279"
+        rpy="0 0 0" />
+      <mass
+        value="0.93682" />
+      <inertia
+        ixx="0.0019883"
+        ixy="-4.435E-08"
+        ixz="-1.8009E-07"
+        iyy="0.0019653"
+        iyz="-0.00027445"
+        izz="0.00068254" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint5"
+    type="revolute">
+    <origin
+      xyz="0.16615 0 0.00515"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="link4" />
+    <child
+      link="link5" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1329"
+      upper="3.1329"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link6">
+    <inertial>
+      <origin
+        xyz="-0.010857 -3.5331E-06 0.0041668"
+        rpy="0 0 0" />
+      <mass
+        value="0.94114" />
+      <inertia
+        ixx="0.00072152"
+        ixy="5.0609E-09"
+        ixz="-4.3413E-05"
+        iyy="0.0012596"
+        iyz="-7.8571E-08"
+        izz="0.0012085" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint6"
+    type="revolute">
+    <origin
+      xyz="0 0.00615 -0.11335"
+      rpy="1.5708 0 0" />
+    <parent
+      link="link5" />
+    <child
+      link="link6" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.8397"
+      upper="0.6981"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link7">
+    <inertial>
+      <origin
+        xyz="0.0039309 5.6075E-05 -0.081466"
+        rpy="0 0 0" />
+      <mass
+        value="0.92412" />
+      <inertia
+        ixx="0.0013684"
+        ixy="4.9271E-08"
+        ixz="-0.00013743"
+        iyy="0.0016159"
+        iyz="-3.851E-07"
+        izz="0.00089258" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link7.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/link7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint7"
+    type="revolute">
+    <origin
+      xyz="-0.194999999999995 0 0.00610560311456474"
+      rpy="1.57079632679417 0 -1.57079632679376" />
+    <parent
+      link="link6" />
+    <child
+      link="link7" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.1329"
+      upper="3.1329"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="camera_link">
+    <inertial>
+      <origin
+        xyz="-0.0011731 -0.012484 0.0058706"
+        rpy="0 0 0" />
+      <mass
+        value="0.13208" />
+      <inertia
+        ixx="1.2298E-05"
+        ixy="-1.619E-09"
+        ixz="-1.1783E-06"
+        iyy="8.1125E-05"
+        iyz="1.2134E-08"
+        izz="8.0439E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/camera_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.56863 0.59608 0.62353 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tl_description/meshes/tcb710vf/camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera_joint"
+    type="fixed">
+    <origin
+      xyz="0.0780000000000961 4.43968855868092E-05 -0.0423187216586441"
+      rpy="0 0 1.57079632679446" />
+    <parent
+      link="link7" />
+    <child
+      link="camera_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>
