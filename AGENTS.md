@@ -2,18 +2,18 @@
 
 > 本文件只记录「不知道就会做错」的硬约束与导航地图；使用说明见 `README.md`，逐包说明见各包 `README.md`，接口逐条说明见 `src/tl_driver/doc/tl_driver接口说明书.md`。
 
-天链（TL）系列机械臂 ROS2 工作空间。目标环境 **Ubuntu 22.04 + ROS2 Humble + 控制器 2403**；C++17 / ament_cmake / colcon，无 ament_python 包、无前端。支持 14 种臂型（`tcb605`…`tcb710v`）。
+天链（TL）系列机械臂 ROS2 工作空间。目标环境 **Ubuntu 22.04 + ROS2 Humble + 控制器 2403**；C++17 / ament_cmake / colcon，无 ament_python 包、无前端。支持 24 种臂型（`tcb605`…`tcb710vf`）。
 
 ## Project Overview
 
 提供机械臂的完整 ROS2 接入栈：
 
 - **驱动层**：`tl_driver` 通过 TCP 连接控制器（NexMotion SDK `libtl_host.so`），把 SDK 的 mm/度接口适配为 REP 103（m/rad）的 ROS 话题与服务。
-- **控制/仿真层**：`tl_hardware`（ros2_control 插件）、`tl_moveit2_config`（14 套 MoveIt2 配置）、`tl_gazebo`、`tl_description`。
+- **控制/仿真层**：`tl_hardware`（ros2_control 插件）、`tl_moveit2_config`（24 套 MoveIt2 配置）、`tl_gazebo`、`tl_description`。
 - **遥操作层**：`tl_teleop`（PXREA VR SDK）、`tl_teleop_f710`（手柄 + Gazebo 桥接）。
 - **接口与示例**：`tl_ros2_interface` 定义全部自定义 msg/srv；`tl_example` 是实机验收示例。
 
-工作空间共 **9 个顶层包 + 14 个 MoveIt2 配置子包**（`src/tl_moveit2_config/` 只是容器目录，自身无 `package.xml`）。
+工作空间共 **9 个顶层包 + 24 个 MoveIt2 配置子包**（`src/tl_moveit2_config/` 只是容器目录，自身无 `package.xml`）。
 
 ## Architecture & Data Flow
 
@@ -76,9 +76,9 @@ ROS 侧统一 REP 103（m / rad / rad/s），控制器/SDK 侧 mm / 度 / %，�
 | `src/tl_teleop/` | VR 遥操作，100 Hz 控制线程；`lib/` 为 PXREA SDK，只读 |
 | `src/tl_teleop_f710/` | F710 手柄遥操作 + `sim_bridge`（250 Hz ServoJ） |
 | `src/tl_description/` | URDF/xacro、STL、RViz（纯数据包） |
-| `src/tl_bringup/launch/` | 14 个 `tl_<arm_type>_bringup.launch.py` |
+| `src/tl_bringup/launch/` | 24 个 `tl_<arm_type>_bringup.launch.py` |
 | `src/tl_gazebo/` | Gazebo + ros2_control 仿真 |
-| `src/tl_moveit2_config/` | 14 个 `tl_<arm_type>_config` 子包 |
+| `src/tl_moveit2_config/` | 24 个 `tl_<arm_type>_config` 子包 |
 | `src/tl_example/` | 8 个示例可执行程序 + `scripts/servoj_test.py` |
 | `scripts/` | 格式化、Release 说明、工作空间测量 |
 | `.github/workflows/` | `ci.yml`（格式检查 + tl_driver 双架构构建）、`build.yml`（可复用构建工作流）、`release.yml`（打标签发布） |
@@ -153,6 +153,8 @@ ros2 launch tl_gazebo gazebo_tcb610_demo.launch.py          # Gazebo
 | 动到被文档引用的路径/名称/命令 | 修正所有引用处 |
 
 > `CHANGELOG.md` 的收录范围与分类以 `.omp/rules/changelog-user-visible.md` 为准：仅用 新增/修复/变更/移除，不再单列「文档」「工程」。
+
+> 新增臂型：先读 `src/tl_description/README.md` 的「新增臂型的模型规范」，在 description / driver / moveit2 / gazebo / bringup **五层**同步（命名、`package://` 前缀、`robot name`、link/mesh 大小写都有硬约定）；新 MoveIt2 包必须用 `collisions_updater` 重算 SRDF 碰撞矩阵。
 
 ## Important Files
 

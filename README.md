@@ -10,9 +10,12 @@ TL 系列机械臂 ROS2 接口与功能包集 — 四川天链机器人股份有
 
 ## 支持机械臂型号
 
-- **6 轴系列**：TCB605、TCB605F、TCB605L、TCB605LV、TCB605V、TCB610、TCB610V（末端负载 5~10 kg）
-- **7 轴系列**：TCB705、TCB705F、TCB705L、TCB705LV、TCB705V、TCB710、TCB710V（末端负载 5~10 kg）
-- 命名规则：`TCB` + 轴数（6/7）+ 负载能力（05=5kg, 10=10kg）+ 后缀（F=力控, L=加长, V=视觉, LV=加长+视觉）
+共 **24 款**，结构上只有「轴数」与「是否带相机」两个维度会影响建模：
+
+- **6 轴系列（12 款）**：TCB605、TCB605F、TCB605L、TCB605LF、TCB605LV、TCB605LVF、TCB605V、TCB605VF、TCB610、TCB610F、TCB610V、TCB610VF
+- **7 轴系列（12 款）**：TCB705、TCB705F、TCB705L、TCB705LF、TCB705LV、TCB705LVF、TCB705V、TCB705VF、TCB710、TCB710F、TCB710V、TCB710VF
+- 命名规则：`TCB` + 负载能力（05=5kg, 10=10kg）+ 后缀，后缀可组合——`F`=力控、`L`=加长、`V`=视觉（带 `camera_link`）
+- 机型名统一写作大写并用 `-` 分隔后缀（如 `TCB605L-VF`），在 ROS 侧一律转成小写无短横的 `arm_type`（如 `tcb605lvf`）
 
 ## 版本选择（V2 / V3）
 
@@ -111,7 +114,7 @@ source ~/tl_robot_ros2_cpp/install/setup.bash
 ros2 launch tl_bringup tl_<arm_type>_bringup.launch.py
 ```
 
-`<arm_type>` 可选：`tcb605`、`tcb605f`、`tcb605l`、`tcb605lv`、`tcb605v`、`tcb610`、`tcb610v`、`tcb705`、`tcb705f`、`tcb705l`、`tcb705lv`、`tcb705v`、`tcb710`、`tcb710v`
+`<arm_type>` 可选：`tcb605`、`tcb605f`、`tcb605l`、`tcb605lf`、`tcb605lv`、`tcb605lvf`、`tcb605v`、`tcb605vf`、`tcb610`、`tcb610f`、`tcb610v`、`tcb610vf`、`tcb705`、`tcb705f`、`tcb705l`、`tcb705lf`、`tcb705lv`、`tcb705lvf`、`tcb705v`、`tcb705vf`、`tcb710`、`tcb710f`、`tcb710v`、`tcb710vf`
 
 **修改通信参数**：编辑 `src/tl_driver/config/` 下对应型号的 YAML，修改 `arm_ip`、`arm_port` 等参数。
 

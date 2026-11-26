@@ -12,7 +12,25 @@
 
 ## [Unreleased]
 
-（暂无）
+### 新增
+
+- 新增 10 款臂型：`tcb605lf`、`tcb605lvf`、`tcb605vf`、`tcb610f`、`tcb610vf`、`tcb705lf`、`tcb705lvf`、`tcb705vf`、`tcb710f`、`tcb710vf`。支持臂型由 14 款扩展到 **24 款**（6 轴 12 款 / 7 轴 12 款），`tl_description`（URDF/mesh/rviz/description launch）、`tl_driver`（config/launch）、`tl_moveit2_config`（MoveIt2 配置包）、`tl_gazebo`（模型描述/启动）、`tl_bringup`（一键启动）均已提供对应文件；启动命令形式不变，仍为 `ros2 launch tl_bringup tl_<arm_type>_bringup.launch.py`。
+- 新增：`tl_description` 的 `tl_description.launch.py arm_type:=<arm_type>` 与 `tl_driver` 的 `tl_driver.launch.py arm_type:=<arm_type>` 可选值扩展到 24 款，并按系列分组。
+
+### 修复
+
+- 修复：`tl_example` 无法编译。`ex_info_query.cpp` 的泛型服务调用委托依赖响应中的 `success` 字段，而 V3 的 `/tl_driver/fk`、`/tl_driver/ik` 已改为 `int32 status`；现按响应是否带 `success` 字段区分打印，FK/IK 由调用方按 `status` 判定。
+- 修复：24 款臂型的 MoveIt2 SRDF 碰撞矩阵缺少「永不碰撞」对（新增 10 款共 37 对，既有 14 款中 9 款共 15 对，如 `link4`-`link6`、`camera_link`-`link3`），会导致碰撞检测多算、特定构型下误报碰撞；已用 `moveit_setup_assistant collisions_updater` 重算补齐。
+- 修复：8 款加长款（`tcb605l`、`tcb605lf`、`tcb605lv`、`tcb605lvf`、`tcb705l`、`tcb705lf`、`tcb705lv`、`tcb705lvf`）的 URDF 连杆名为 `Link1`~`Link7`，与其余型号及 SRDF/Gazebo/MoveIt 配置中的 `link1`~`link7` 不一致，导致 SRDF 引用不存在的 link；现统一为小写。
+
+### 变更
+
+- 变更：24 款 URDF 的 mesh 引用由 SolidWorks 导出的中文备注包名（如 `package://TCB605(URDF模型)/meshes/link0.STL`、`package://TCB705-V（长款）-调整/...`）统一为 `package://tl_description/meshes/<arm_type>/...`——旧写法 ROS 无法解析，RViz/Gazebo 会显示不出模型。
+- 变更：mesh 文件名大小写统一（`Link1.STL` → `link1.STL`、`camera_Link.STL` → `camera_link.STL`），避免 Linux 下引用不到文件。
+- 变更：相机 link 名统一为 `camera_link`（`tcb605v`、`tcb605vf`、`tcb710v`、`tcb710vf` 原为 `camera_Link`），与既有 TF frame 名及 MoveIt2 配置保持一致。
+- 变更：移除 SolidWorks 导出的非标准 `<mujoco>` 块；`robot name` 由 `<arm_type>` 统一为 `tl_<arm_type>`，与 SRDF / Gazebo / MoveIt2 配置一致（消除 MoveIt 加载时的 robot name 不匹配警告）。
+- 变更：24 款 URDF 的惯性参数随新模型更新，质量与惯量较旧模型明显增大（旧值偏小，如 `tcb605` 整臂 0.85 kg → 6.91 kg），用于动力学调试；joint origin / axis / limit 等运动学参数未变。
+- 变更：`/joint_states` 的关节名配置（`arm_joints`）在 6 轴型号为 `joint1`~`joint6`、7 轴型号为 `joint1`~`joint7`，随新增 10 款同步提供。
 
 ## [3.2.0] - 2026-11-24
 
