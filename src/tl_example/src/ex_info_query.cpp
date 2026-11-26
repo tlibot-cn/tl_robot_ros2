@@ -41,6 +41,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include <rclcpp/rclcpp.hpp>
@@ -64,6 +65,17 @@
 
 namespace tl_example
 {
+
+/// 检测响应是否带 success 字段：V3 起 /tl_driver/fk、/tl_driver/ik 改为 int32 status，不再有 success。
+template <typename T, typename = void>
+struct HasSuccessField : std::false_type
+{
+};
+
+template <typename T>
+struct HasSuccessField<T, std::void_t<decltype(std::declval<T>().success)>> : std::true_type
+{
+};
 
 // 类型别名 — 简化代码
 using Trigger = std_srvs::srv::Trigger;
@@ -224,7 +236,9 @@ private:
     return resp->success;
   }
 
-  /// 泛型服务调用：同步等待并打印 success/message，返回响应供调用方打印额外字段
+  /// 泛型服务调用：同步等待并打印结果，返回响应供调用方打印额外字段。
+  /// 响应带 success 字段（大部分 srv）时打印成功/失败；带 status 字段（fk/ik）时
+  /// 由调用方按 status 自行判定并打印，这里只报告调用完成。
   template <typename Srv>
   typename Srv::Response::SharedPtr callService(const typename rclcpp::Client<Srv>::SharedPtr& cli,
                                                 typename Srv::Request::SharedPtr req, const std::string& label)
@@ -244,13 +258,20 @@ private:
       return nullptr;
     }
     auto resp = future.get();
-    if (resp->success)
+    if constexpr (HasSuccessField<typename Srv::Response>::value)
     {
-      RCLCPP_INFO(this->get_logger(), "  ✓ %s 成功", label.c_str());
+      if (resp->success)
+      {
+        RCLCPP_INFO(this->get_logger(), "  ✓ %s 成功", label.c_str());
+      }
+      else
+      {
+        RCLCPP_WARN(this->get_logger(), "  ✗ %s 失败: %s", label.c_str(), resp->message.c_str());
+      }
     }
     else
     {
-      RCLCPP_WARN(this->get_logger(), "  ✗ %s 失败: %s", label.c_str(), resp->message.c_str());
+      RCLCPP_INFO(this->get_logger(), "  ✓ %s 调用完成", label.c_str());
     }
     return resp;
   }
