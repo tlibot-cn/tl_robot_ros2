@@ -53,8 +53,8 @@ tl_teleop_f710 运行时依赖 **tl_driver** 功能包提供以下服务与话�
 
 | 轴数 | 支持型号 | 通用配置文件 | 通用启动文件 |
 |------|---------|-------------|-------------|
-| **6 轴** | TCB605、TCB605F、TCB605L、TCB605LV、TCB605V、TCB610 | `tl_teleop_f710_6axis.yaml` / `_sim.yaml` | `tl_teleop_f710_6axis.launch.py` / `_gazebo.launch.py` |
-| **7 轴** | TCB610V、TCB705、TCB705F、TCB705L、TCB705LV、TCB705V、TCB710、TCB710V | `tl_teleop_f710_7axis.yaml` / `_sim.yaml` | `tl_teleop_f710_7axis.launch.py` / `_gazebo.launch.py` |
+| **6 轴** | TCB605、TCB605F、TCB605L、TCB605LF、TCB605LV、TCB605LVF、TCB605V、TCB605VF、TCB610、TCB610F、TCB610V、TCB610VF | `tl_teleop_f710_6axis.yaml` / `_sim.yaml` | `tl_teleop_f710_6axis.launch.py` / `_gazebo.launch.py` |
+| **7 轴** | TCB705、TCB705F、TCB705L、TCB705LF、TCB705LV、TCB705LVF、TCB705V、TCB705VF、TCB710、TCB710F、TCB710V、TCB710VF | `tl_teleop_f710_7axis.yaml` / `_sim.yaml` | `tl_teleop_f710_7axis.launch.py` / `_gazebo.launch.py` |
 
 ## 2 tl_teleop_f710 功能包使用
 
@@ -107,8 +107,8 @@ ros2 launch tl_teleop_f710 tl_teleop_f710_6axis.launch.py
 ros2 launch tl_teleop_f710 tl_teleop_f710_6axis_gazebo.launch.py arm_type:=tcb605
 ```
 
-`arm_type` 可选值：6 轴 `tcb605`、`tcb605f`、`tcb605l`、`tcb605lv`、`tcb605v`、`tcb610`；
-7 轴 `tcb610v`、`tcb705`、`tcb705f`、`tcb705l`、`tcb705lv`、`tcb705v`、`tcb710`、`tcb710v`。
+`arm_type` 可选值：6 轴 `tcb605`、`tcb605f`、`tcb605l`、`tcb605lf`、`tcb605lv`、`tcb605lvf`、`tcb605v`、`tcb605vf`、`tcb610`、`tcb610f`、`tcb610v`、`tcb610vf`；
+7 轴 `tcb705`、`tcb705f`、`tcb705l`、`tcb705lf`、`tcb705lv`、`tcb705lvf`、`tcb705v`、`tcb705vf`、`tcb710`、`tcb710f`、`tcb710v`、`tcb710vf`。
 
 ### 2.5 操作说明
 
