@@ -119,7 +119,7 @@ python3 dexterous_workspace.py --arm-type tcb705
 
 | 参数 | 默认 | 说明 |
 |---|---|---|
-| `--arm-type` | 必填 | 读取 `src/tl_description/urdf/<arm_type>.urdf`，取值即 14 种臂型 |
+| `--arm-type` | 必填 | 读取 `src/tl_description/urdf/<arm_type>.urdf`，取值即 24 种臂型 |
 | `--samples` | `5000000` | 关节空间采样数；体素内样本数决定姿态覆盖的分辨率 |
 | `--step` | `0.1` | 体素边长 (m)，越小越精细、每体素样本越少 |
 | `--r-max` / `--z-min` | `1.0` / `-1.0` | 搜索球半径与最低 Z (m) |
@@ -170,7 +170,7 @@ tcb705 默认参数实测（500 万构型，5.0 m³ 采样空间）：829 个可
 
 ## 5. 支持其他臂型
 
-FK 与灵巧空间（MC）脚本：`--arm-type` 取值即 `src/tl_description/urdf/` 下的 URDF 文件名（14 种臂型全部支持），例如：
+FK 与灵巧空间（MC）脚本：`--arm-type` 取值即 `src/tl_description/urdf/` 下的 URDF 文件名（24 种臂型全部支持），例如：
 
 ```bash
 python3 fk_workspace.py --arm-type tcb605
