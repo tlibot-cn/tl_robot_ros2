@@ -51,17 +51,27 @@ ros2 launch tl_driver tl_driver.launch.py arm_type:=<arm_type>
 | TCB605 | `ros2 launch tl_driver tl_tcb605_driver.launch.py` |
 | TCB605F | `ros2 launch tl_driver tl_tcb605f_driver.launch.py` |
 | TCB605L | `ros2 launch tl_driver tl_tcb605l_driver.launch.py` |
+| TCB605LF | `ros2 launch tl_driver tl_tcb605lf_driver.launch.py` |
 | TCB605LV | `ros2 launch tl_driver tl_tcb605lv_driver.launch.py` |
+| TCB605LVF | `ros2 launch tl_driver tl_tcb605lvf_driver.launch.py` |
 | TCB605V | `ros2 launch tl_driver tl_tcb605v_driver.launch.py` |
+| TCB605VF | `ros2 launch tl_driver tl_tcb605vf_driver.launch.py` |
 | TCB610 | `ros2 launch tl_driver tl_tcb610_driver.launch.py` |
+| TCB610F | `ros2 launch tl_driver tl_tcb610f_driver.launch.py` |
 | TCB610V | `ros2 launch tl_driver tl_tcb610v_driver.launch.py` |
+| TCB610VF | `ros2 launch tl_driver tl_tcb610vf_driver.launch.py` |
 | TCB705 | `ros2 launch tl_driver tl_tcb705_driver.launch.py` |
 | TCB705F | `ros2 launch tl_driver tl_tcb705f_driver.launch.py` |
 | TCB705L | `ros2 launch tl_driver tl_tcb705l_driver.launch.py` |
+| TCB705LF | `ros2 launch tl_driver tl_tcb705lf_driver.launch.py` |
 | TCB705LV | `ros2 launch tl_driver tl_tcb705lv_driver.launch.py` |
+| TCB705LVF | `ros2 launch tl_driver tl_tcb705lvf_driver.launch.py` |
 | TCB705V | `ros2 launch tl_driver tl_tcb705v_driver.launch.py` |
+| TCB705VF | `ros2 launch tl_driver tl_tcb705vf_driver.launch.py` |
 | TCB710 | `ros2 launch tl_driver tl_tcb710_driver.launch.py` |
+| TCB710F | `ros2 launch tl_driver tl_tcb710f_driver.launch.py` |
 | TCB710V | `ros2 launch tl_driver tl_tcb710v_driver.launch.py` |
+| TCB710VF | `ros2 launch tl_driver tl_tcb710vf_driver.launch.py` |
 
 > 以下文档示例均以 **TCB710** 为例进行说明，其他臂型操作方式相同。
 
@@ -206,6 +216,9 @@ tl_driver:
     ├── test_msg_convert.cpp     # 消息转换单元测试
     └── tl_driver_接口测试.md    # 接口测试说明文档
 ```
+> `config/` 与 `launch/` 按 `<arm_type>` 一一对应，各 **24 套**。上面的目录树以 14 款为例，
+> 新增的 10 款为：`tcb605lf`、`tcb605lvf`、`tcb605vf`、`tcb610f`、`tcb610vf`、`tcb705lf`、`tcb705lvf`、`tcb705vf`、`tcb710f`、`tcb710vf`。
+
 ## tl_driver功能包接口说明
 tl_driver功能包的服务、话题与 action 较多，可以通过如下指令了解其接口信息。
 
