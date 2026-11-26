@@ -27,9 +27,9 @@ tl_gazebo的主要作用为帮助我们实现机械臂的Gazebo仿真功能，�
 
 ### 支持的臂型
 
-tl_gazebo支持天链机器人全系列臂型，共14种：
+tl_gazebo支持天链机器人全系列臂型，共24种：
 
-`tcb605`、`tcb605f`、`tcb605l`、`tcb605lv`、`tcb605v`、`tcb610`、`tcb610v`、`tcb705`、`tcb705f`、`tcb705l`、`tcb705lv`、`tcb705v`、`tcb710`、`tcb710v`
+`tcb605`、`tcb605f`、`tcb605l`、`tcb605lf`、`tcb605lv`、`tcb605lvf`、`tcb605v`、`tcb605vf`、`tcb610`、`tcb610f`、`tcb610v`、`tcb610vf`、`tcb705`、`tcb705f`、`tcb705l`、`tcb705lf`、`tcb705lv`、`tcb705lvf`、`tcb705v`、`tcb705vf`、`tcb710`、`tcb710f`、`tcb710v`、`tcb710vf`
 
 每种臂型均有对应的Gazebo模型描述文件（`.urdf.xacro`）和启动文件（`.launch.py`）。
 
@@ -45,7 +45,7 @@ tl_gazebo支持天链机器人全系列臂型，共14种：
 ros2 launch tl_gazebo gazebo_<arm_type>_demo.launch.py
 ```
 
-在实际使用时需要将 `<arm_type>` 更换为实际的机械臂型号，可选择的机械臂型号有 `tcb605`、`tcb605f`、`tcb605l`、`tcb605lv`、`tcb605v`、`tcb610`、`tcb610v`、`tcb705`、`tcb705f`、`tcb705l`、`tcb705lv`、`tcb705v`、`tcb710`、`tcb710v`，例如 tcb710 机械臂的启动命令：
+在实际使用时需要将 `<arm_type>` 更换为实际的机械臂型号，可选择的机械臂型号有 `tcb605`、`tcb605f`、`tcb605l`、`tcb605lf`、`tcb605lv`、`tcb605lvf`、`tcb605v`、`tcb605vf`、`tcb610`、`tcb610f`、`tcb610v`、`tcb610vf`、`tcb705`、`tcb705f`、`tcb705l`、`tcb705lf`、`tcb705lv`、`tcb705lvf`、`tcb705v`、`tcb705vf`、`tcb710`、`tcb710f`、`tcb710v`、`tcb710vf`，例如 tcb710 机械臂的启动命令：
 
 ```bash
 ros2 launch tl_gazebo gazebo_tcb710_demo.launch.py
