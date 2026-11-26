@@ -38,17 +38,27 @@ ros2 launch tl_description tl_description.launch.py arm_type:=<arm_type> use_sim
 | TCB605 | `ros2 launch tl_description tcb605_description.launch.py` |
 | TCB605F | `ros2 launch tl_description tcb605f_description.launch.py` |
 | TCB605L | `ros2 launch tl_description tcb605l_description.launch.py` |
+| TCB605LF | `ros2 launch tl_description tcb605lf_description.launch.py` |
 | TCB605LV | `ros2 launch tl_description tcb605lv_description.launch.py` |
+| TCB605LVF | `ros2 launch tl_description tcb605lvf_description.launch.py` |
 | TCB605V | `ros2 launch tl_description tcb605v_description.launch.py` |
+| TCB605VF | `ros2 launch tl_description tcb605vf_description.launch.py` |
 | TCB610 | `ros2 launch tl_description tcb610_description.launch.py` |
+| TCB610F | `ros2 launch tl_description tcb610f_description.launch.py` |
 | TCB610V | `ros2 launch tl_description tcb610v_description.launch.py` |
+| TCB610VF | `ros2 launch tl_description tcb610vf_description.launch.py` |
 | TCB705 | `ros2 launch tl_description tcb705_description.launch.py` |
 | TCB705F | `ros2 launch tl_description tcb705f_description.launch.py` |
 | TCB705L | `ros2 launch tl_description tcb705l_description.launch.py` |
+| TCB705LF | `ros2 launch tl_description tcb705lf_description.launch.py` |
 | TCB705LV | `ros2 launch tl_description tcb705lv_description.launch.py` |
+| TCB705LVF | `ros2 launch tl_description tcb705lvf_description.launch.py` |
 | TCB705V | `ros2 launch tl_description tcb705v_description.launch.py` |
+| TCB705VF | `ros2 launch tl_description tcb705vf_description.launch.py` |
 | TCB710 | `ros2 launch tl_description tcb710_description.launch.py` |
+| TCB710F | `ros2 launch tl_description tcb710f_description.launch.py` |
 | TCB710V | `ros2 launch tl_description tcb710v_description.launch.py` |
+| TCB710VF | `ros2 launch tl_description tcb710vf_description.launch.py` |
 
 > 以下文档示例均以 **TCB605** 为例进行说明，其他臂型操作方式相同。
 
@@ -77,7 +87,7 @@ ros2 launch tl_description tcb605_description.launch.py
 ## 功能包文件总览
 ```
 ├── CMakeLists.txt                           # 编译规则文件
-├── config                                   # 关节名称配置（每型号一个 YAML）
+├── config                                   # 关节名称配置（24 款，每型号一个 YAML）
 │   ├── joint_names_tcb605.yaml
 │   ├── joint_names_tcb605f.yaml
 │   ├── joint_names_tcb605l.yaml
@@ -94,22 +104,9 @@ ros2 launch tl_description tcb605_description.launch.py
 │   └── joint_names_tcb710v.yaml
 ├── doc                                      # 辅助文档、图片文件
 │   └── tl_description.png
-├── launch                                   # 启动文件
+├── launch                                   # 启动文件（24 款 + 1 个通用）
 │   ├── tl_description.launch.py             # 通用启动（需传 arm_type 参数）
-│   ├── tcb605_description.launch.py
-│   ├── tcb605f_description.launch.py
-│   ├── tcb605l_description.launch.py
-│   ├── tcb605lv_description.launch.py
-│   ├── tcb605v_description.launch.py
-│   ├── tcb610_description.launch.py
-│   ├── tcb610v_description.launch.py
-│   ├── tcb705_description.launch.py
-│   ├── tcb705f_description.launch.py
-│   ├── tcb705l_description.launch.py
-│   ├── tcb705lv_description.launch.py
-│   ├── tcb705v_description.launch.py
-│   ├── tcb710_description.launch.py
-│   └── tcb710v_description.launch.py
+│   └── <arm_type>_description.launch.py     # 例：tcb605_description.launch.py
 ├── meshes                                   # 模型文件
 │   ├── tcb605                            # tcb605机械臂模型文件
 │   │   ├── link0.STL
@@ -283,6 +280,44 @@ ros2 launch tl_description tcb605_description.launch.py
     ├── tcb710v.csv
     └── tcb710v.urdf                      # tcb710v机械臂urdf描述文件
 ```
+> `config` / `launch` / `meshes` / `rviz` / `urdf` 五类文件按 `<arm_type>` 一一对应，共 **24 套**。
+> 上面的目录树以其中 14 款为例，其余 10 款结构完全相同：
+> `tcb605lf`、`tcb605lvf`、`tcb605vf`、`tcb610f`、`tcb610vf`、`tcb705lf`、`tcb705lvf`、`tcb705vf`、`tcb710f`、`tcb710vf`。
+> 6 轴型号为 `link0.STL`~`link6.STL`，7 轴型号再加 `link7.STL`，带 `V`（视觉）的型号再加 `camera_link.STL`。
+
+## 新增臂型的模型规范
+
+从 SolidWorks 的 URDF Exporter 导出模型后，必须按以下约定整理，否则 RViz / MoveIt2 / Gazebo 都加载不出来：
+
+| 项 | 约定 | 典型错误 |
+|---|---|---|
+| `<arm_type>` | 全小写、无短横：`TCB605L-VF` → `tcb605lvf` | 大写、带 `-` |
+| 文件名 | `urdf/<arm_type>.urdf` / `urdf/<arm_type>.csv` | `TCB605-VF.urdf` |
+| `package://` 前缀 | `package://tl_description/meshes/<arm_type>/` | `package://TCB605(URDF模型)/meshes/...`（ROS 无法解析） |
+| `robot name` | `tl_<arm_type>`（与 SRDF / Gazebo / MoveIt2 一致） | `TCB605(URDF模型)`、`tcb605`（MoveIt 会告警） |
+| link 名 | `link0`~`link6`（7 轴再加 `link7`），全小写 | 加长款导出成 `Link1`~`Link7` |
+| 相机 link | `camera_link` + fixed 关节 `camera_joint` | `camera_Link` |
+| mesh 文件名 | 文件名主体全小写，扩展名保持 `.STL` | `Link1.STL`、`camera_Link.STL` |
+| 非标准标签 | 删除 SolidWorks 附加的 `<mujoco>` 块 | — |
+
+每个新臂型还需要在五层同步补齐文件：
+
+1. **`tl_description`**：`meshes/<arm_type>/`、`rviz/<arm_type>.rviz`、`config/joint_names_<arm_type>.yaml`、`launch/<arm_type>_description.launch.py`，并在 `tl_description.launch.py` 的 `configs` 与 `choices` 中注册。
+2. **`tl_driver`**：`config/tl_<arm_type>_config.yaml`（`arm_type` 用大写如 `TCB605LVF`，`arm_joints` 按轴数列 `joint1`~`jointN`）、`launch/tl_<arm_type>_driver.launch.py`，并在 `tl_driver.launch.py` 的 `configs` 与 `choices` 中注册。
+3. **`tl_moveit2_config`**：新建 `tl_<arm_type>_config/` 包，可复制同轴数、同相机状态的现有包改名（6 轴无相机 / 6 轴带相机 / 7 轴无相机 / 7 轴带相机 四种基底）。
+4. **`tl_gazebo`**：`config/gazebo_<arm_type>_description.urdf.xacro` + `launch/gazebo_<arm_type>_demo.launch.py`。
+5. **`tl_bringup`**：`launch/tl_<arm_type>_bringup.launch.py`。
+
+> 新 MoveIt2 包的 SRDF 若由同系列模板复制而来，必须重算自碰撞矩阵并补齐缺失的「永不碰撞」对（缺了不会报错，但会让碰撞检测多算、个别构型误报）：
+>
+> ```bash
+> ros2 run moveit_setup_assistant collisions_updater \
+>   --config-pkg <pkg_share> --urdf <urdf> --srdf <srdf> \
+>   --output /tmp/new.srdf --default --always --keep --trials 20000
+> ```
+>
+> 对比输出与现有 SRDF 的 `disable_collisions` 行即可得到缺失项。
+
 ## tl_description功能包话题说明
 如下为该功能包的话题说明。  
 ```
