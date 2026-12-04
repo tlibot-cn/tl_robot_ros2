@@ -129,6 +129,9 @@ private:
 
   uint64_t last_acs_seq_{0};
   uint64_t last_mcs_seq_{0};
+  // 字段可用性状态：只由状态帧发布线程访问，用于把「帧内缺字段」告警从周期性改为变化时一次。
+  bool joint_vel_unavailable_{false};
+  bool torque_unavailable_{false};
 
   // 7000 帧驱动发布线程：停止由 DriverNode 在会话断开前触发。
   std::thread stream_thread_;

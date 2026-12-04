@@ -236,15 +236,32 @@ void StatePublishers::publish_joint_pose(const std::array<double, convert::kMaxS
   msg.position.assign(joint_pose.begin(), joint_pose.begin() + n);
 
   // velocity/effort 与 name/position 等长；帧内缺字段（固件不支持查询开关）时为空数组（不可用）。
+  // 该状态是稳态的：只在变化时各打印一次，避免固件不支持时每 5 s 刷屏。
   if (joint_vel_count == 0)
   {
-    RCLCPP_WARN_THROTTLE(node_.get_logger(), *node_.get_clock(), 5000,
-                         "[Pub]: ACS frame has no jointVel field, /joint_states.velocity unavailable");
+    if (!joint_vel_unavailable_)
+    {
+      joint_vel_unavailable_ = true;
+      RCLCPP_WARN(node_.get_logger(), "[Pub]: ACS frame has no jointVel field, /joint_states.velocity unavailable");
+    }
+  }
+  else if (joint_vel_unavailable_)
+  {
+    joint_vel_unavailable_ = false;
+    RCLCPP_INFO(node_.get_logger(), "[Pub]: jointVel field available, /joint_states.velocity published");
   }
   if (torque_count == 0)
   {
-    RCLCPP_WARN_THROTTLE(node_.get_logger(), *node_.get_clock(), 5000,
-                         "[Pub]: ACS frame has no torque field, /joint_states.effort unavailable");
+    if (!torque_unavailable_)
+    {
+      torque_unavailable_ = true;
+      RCLCPP_WARN(node_.get_logger(), "[Pub]: ACS frame has no torque field, /joint_states.effort unavailable");
+    }
+  }
+  else if (torque_unavailable_)
+  {
+    torque_unavailable_ = false;
+    RCLCPP_INFO(node_.get_logger(), "[Pub]: torque field available, /joint_states.effort published");
   }
   fill_joint_state_aux(msg.velocity, joint_vel, joint_vel_count, n, convert::kDegToRad);
   fill_joint_state_aux(msg.effort, torque, torque_count, n, 1.0);

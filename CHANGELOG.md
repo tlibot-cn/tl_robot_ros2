@@ -31,6 +31,7 @@
 - 变更：移除 SolidWorks 导出的非标准 `<mujoco>` 块；`robot name` 由 `<arm_type>` 统一为 `tl_<arm_type>`，与 SRDF / Gazebo / MoveIt2 配置一致（消除 MoveIt 加载时的 robot name 不匹配警告）。
 - 变更：24 款 URDF 的惯性参数随新模型更新，质量与惯量较旧模型明显增大（旧值偏小，如 `tcb605` 整臂 0.85 kg → 6.91 kg），用于动力学调试；joint origin / axis / limit 等运动学参数未变。
 - 变更：`/joint_states` 的关节名配置（`arm_joints`）在 6 轴型号为 `joint1`~`joint6`、7 轴型号为 `joint1`~`joint7`，随新增 10 款同步提供。
+- 变更：`/joint_states` 的 `velocity` / `effort` 缺失告警（控制器固件不支持 `jointSpeed` / `jointTorque` 时）由每 5 s 重复改为**状态变化时各打印一次**；字段恢复可用时补一条 INFO。固件不支持的机型不再持续刷屏，换控制器时可从日志看出状态切换。
 
 ## [3.2.0] - 2026-11-24
 
