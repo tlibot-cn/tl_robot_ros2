@@ -26,7 +26,8 @@ public:
   /// @note 只应在启动时调用一次；失败只记录原因并把对象置为不可用，不抛异常。
   /// @param[in] fd 已连接的 6001 端口
   /// @param[in] ndof 期望轴数（6 或 7）
-  void build(int fd, int ndof);
+  /// @param[in] arm_type 控制器机型名（如 TCB705V），用于已知机型的 DH 兜底
+  void build(int fd, int ndof, const std::string& arm_type = "");
 
   /// @brief 模型是否可用。
   bool available() const noexcept
@@ -44,6 +45,12 @@ public:
   const std::string& error() const noexcept
   {
     return error_;
+  }
+
+  /// @brief 模型构建来源（用于启动日志）：make_model / controller_dh / tcb705v_default_dh。
+  const std::string& source() const noexcept
+  {
+    return source_;
   }
 
   /// @brief 正解：关节角 (deg) → 基坐标系位姿 (mm + rad)。
@@ -70,6 +77,7 @@ private:
   int dof_{0};
   bool available_{false};
   std::string error_;
+  std::string source_;
 };
 
 } // namespace tl_driver

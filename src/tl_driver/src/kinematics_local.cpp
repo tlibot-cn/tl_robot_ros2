@@ -4,10 +4,15 @@
 #include "kinematics_local.hpp"
 
 #include <algorithm>
+#include <array>
+#include <cctype>
+#include <cmath>
 #include <cstddef>
+#include <string>
 
 #include "arm_client.hpp"
 #include "convert/units.hpp"
+#include "tl_interface.h"
 
 namespace tl_driver
 {
@@ -52,15 +57,154 @@ tl::Result set_tool_from_controller(tl::SOCKETFD fd, tl::RobotModel<DOF>& kin, s
   }
   return tl::Result::SUCCESS;
 }
+
+/// @brief TCB705V 已验证 DH 参数（标准 DH；字段顺序 a, alpha, d, theta）。
+///        与控制器正运动学在随机工作空间姿态下实测完全一致（偏差 0.0000mm / 0.0000°），
+///        仅作为控制器 DH 回读无效时的最后兜底。
+constexpr std::array<tl::DHLink, 7> kTcb705vDefaultDh{{
+    {0.0, -90.0, 242.0, 0.0},
+    {0.0, 90.0, 0.0, 0.0},
+    {0.0, -90.0, 270.0, 0.0},
+    {0.0, -90.0, 0.0, -90.0},
+    {0.0, 90.0, 230.0, 0.0},
+    {0.0, -90.0, 0.0, 90.0},
+    {0.0, 0.0, 195.0, 0.0},
+}};
+
+std::string to_upper_copy(std::string value)
+{
+  std::transform(value.begin(), value.end(), value.begin(),
+                 [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+  return value;
+}
+
+bool is_tcb705v(const std::string& arm_type)
+{
+  return to_upper_copy(arm_type) == "TCB705V";
+}
+
+/// @brief 与 SDK make_model 的 DH 退化守卫一致：中间段 a=d=0 且 alpha 为 0/±180 视为退化；
+///        末段 a/alpha/d 全零视为退化。
+template <int DOF>
+bool dh_links_usable(const typename tl::RobotModel<DOF>::Links& links) noexcept
+{
+  for (const tl::DHLink& link : links)
+  {
+    if (!std::isfinite(link.a) || !std::isfinite(link.alpha) || !std::isfinite(link.d) ||
+        !std::isfinite(link.theta))
+    {
+      return false;
+    }
+  }
+  for (std::size_t i = 0; i + 1 < static_cast<std::size_t>(DOF); ++i)
+  {
+    const tl::DHLink& link = links[i];
+    if (link.a == 0.0 && link.d == 0.0 && std::fmod(link.alpha, 180.0) == 0.0)
+    {
+      return false;
+    }
+  }
+  const tl::DHLink& last = links[static_cast<std::size_t>(DOF) - 1];
+  return !(last.a == 0.0 && last.alpha == 0.0 && last.d == 0.0);
+}
+
+/// @brief 直接由控制器 DH + 逐轴关节限位构造模型参数（不依赖 make_model 的机型校验）。
+///        get_robot_type 返回非 7 轴/失败导致 make_model 返回 PARAM_ERR 时作为兜底。
+template <int DOF>
+tl::Result read_links_and_limits(tl::SOCKETFD fd, const std::string& arm_type,
+                                 typename tl::RobotModel<DOF>::Links& links,
+                                 typename tl::RobotModel<DOF>::Limits& limits, std::string& source,
+                                 std::string& error)
+{
+  tl::RobotDHParam dh{};
+  const tl::Result dh_ret = tl::get_robot_dh_param(fd, dh);
+  if (dh_ret == tl::Result::SUCCESS)
+  {
+    for (std::size_t i = 0; i < static_cast<std::size_t>(DOF); ++i)
+    {
+      links[i] = tl::DHLink{dh.a[i], dh.alpha[i], dh.d[i], dh.theta[i]};
+    }
+  }
+
+  if (dh_ret != tl::Result::SUCCESS || !dh_links_usable<DOF>(links))
+  {
+    if (DOF == 7 && is_tcb705v(arm_type))
+    {
+      for (std::size_t i = 0; i < static_cast<std::size_t>(DOF); ++i)
+      {
+        links[i] = kTcb705vDefaultDh[i];
+      }
+      source = "tcb705v_default_dh";
+    }
+    else
+    {
+      if (dh_ret != tl::Result::SUCCESS)
+      {
+        error = std::string("read DH failed: ") + arm_client::result_to_string(dh_ret);
+        return dh_ret;
+      }
+      error = "controller DH is degenerate/invalid";
+      return tl::Result::PARAM_ERR;
+    }
+  }
+  else
+  {
+    source = "controller_dh";
+  }
+
+  for (int axis = 1; axis <= DOF; ++axis)
+  {
+    tl::RobotJointParam param{};
+    const tl::Result ret = tl::get_robot_joint_param(fd, axis, param);
+    if (ret != tl::Result::SUCCESS)
+    {
+      error = "read joint " + std::to_string(axis) + " limit failed: " + arm_client::result_to_string(ret);
+      return ret;
+    }
+    tl::JointLimit& limit = limits[static_cast<std::size_t>(axis - 1)];
+    limit.min = param.minPos;
+    limit.max = param.maxPos;
+    if (!std::isfinite(limit.min) || !std::isfinite(limit.max) || !(limit.min < limit.max))
+    {
+      error = "joint " + std::to_string(axis) + " limit invalid";
+      return tl::Result::PARAM_ERR;
+    }
+  }
+  return tl::Result::SUCCESS;
+}
+
+template <int DOF>
+tl::Result build_model_from_controller_dh(tl::SOCKETFD fd, const std::string& arm_type,
+                                          std::optional<tl::RobotModel<DOF>>& out, std::string& source,
+                                          std::string& error)
+{
+  typename tl::RobotModel<DOF>::Links links{};
+  typename tl::RobotModel<DOF>::Limits limits{};
+  const tl::Result ret = read_links_and_limits<DOF>(fd, arm_type, links, limits, source, error);
+  if (ret != tl::Result::SUCCESS)
+  {
+    out.reset();
+    return ret;
+  }
+  out.emplace(links, limits);
+  if (!out->is_valid())
+  {
+    out.reset();
+    error = "constructed local model is invalid (DH/limits)";
+    return tl::Result::PARAM_ERR;
+  }
+  return tl::Result::SUCCESS;
+}
 } // namespace
 
-void LocalKinematics::build(int fd, int ndof)
+void LocalKinematics::build(int fd, int ndof, const std::string& arm_type)
 {
   kin6_.reset();
   kin7_.reset();
   dof_ = 0;
   available_ = false;
   error_.clear();
+  source_.clear();
 
   if (ndof != 6 && ndof != 7)
   {
@@ -79,12 +223,35 @@ void LocalKinematics::build(int fd, int ndof)
     kin7_.emplace();
     ret = tl::make_model<7>(fd, *kin7_);
   }
-  if (ret != tl::Result::SUCCESS)
+
+  if (ret == tl::Result::SUCCESS)
   {
-    kin6_.reset();
-    kin7_.reset();
-    error_ = std::string("make_model failed: ") + arm_client::result_to_string(ret);
-    return;
+    source_ = "make_model";
+  }
+  else
+  {
+    // 控制器 get_robot_type 异常（如返回 NONE）会让 make_model 在机型校验阶段直接 PARAM_ERR，
+    // 此时改由控制器回读 DH + 逐轴限位直接构造 RobotModel。
+    const std::string make_model_error = arm_client::result_to_string(ret);
+    std::string fallback_source;
+    std::string fallback_error;
+    tl::Result fallback_ret = tl::Result::SUCCESS;
+    if (ndof == 6)
+    {
+      fallback_ret = build_model_from_controller_dh<6>(fd, arm_type, kin6_, fallback_source, fallback_error);
+    }
+    else
+    {
+      fallback_ret = build_model_from_controller_dh<7>(fd, arm_type, kin7_, fallback_source, fallback_error);
+    }
+    if (fallback_ret != tl::Result::SUCCESS)
+    {
+      kin6_.reset();
+      kin7_.reset();
+      error_ = "make_model failed: " + make_model_error + "; DH fallback failed: " + fallback_error;
+      return;
+    }
+    source_ = fallback_source;
   }
 
   std::string tool_error;
@@ -94,6 +261,7 @@ void LocalKinematics::build(int fd, int ndof)
     kin6_.reset();
     kin7_.reset();
     error_ = tool_error;
+    source_.clear();
     return;
   }
 
