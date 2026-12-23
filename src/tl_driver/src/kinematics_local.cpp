@@ -289,8 +289,8 @@ tl::KinematicsStatus LocalKinematics::fk(const std::vector<double>& joints_deg, 
 }
 
 tl::KinematicsStatus LocalKinematics::ik(const Pose& pose, const std::vector<double>& ref_joints_deg, int form,
-                                         double arm_angle_rad, std::array<double, 7>& joints_deg,
-                                         int& axes) const noexcept
+                                         double arm_angle_rad, bool lock_form,
+                                         std::array<double, 7>& joints_deg, int& axes) const noexcept
 {
   axes = 0;
   if (!available_ || ref_joints_deg.size() < static_cast<std::size_t>(dof_))
@@ -307,6 +307,10 @@ tl::KinematicsStatus LocalKinematics::ik(const Pose& pose, const std::vector<dou
     tl::IKOptions options;
     options.form = form;
     options.arm_angle_rad = tl::kArmAngleNone;
+    if (lock_form)
+    {
+      options.branch_policy = tl::BranchPolicy::LOCK_FORM;
+    }
     const tl::KinematicsStatus status = kin6_->ik(pose, q, ref, options);
     if (status >= tl::KinematicsStatus::OK && status <= tl::KinematicsStatus::BRANCH_SWITCHED)
     {
@@ -322,6 +326,10 @@ tl::KinematicsStatus LocalKinematics::ik(const Pose& pose, const std::vector<dou
   tl::IKOptions options;
   options.form = form;
   options.arm_angle_rad = arm_angle_rad;
+  if (lock_form)
+  {
+    options.branch_policy = tl::BranchPolicy::LOCK_FORM;
+  }
   const tl::KinematicsStatus status = kin7_->ik(pose, q, ref, options);
   if (status >= tl::KinematicsStatus::OK && status <= tl::KinematicsStatus::BRANCH_SWITCHED)
   {
