@@ -62,9 +62,11 @@ public:
   /// @param[in] lock_form true=锁定参考关节所在形态，不允许换支（同形态无解则返回失败）
   /// @param[out] joints_deg 长度 7，前 axes 项有效
   /// @param[out] axes 有效关节数（6 或 7）
+  /// @param[out] resolved_form 实际使用的形态编号（1..8；未指定/6 轴为 0）
   /// @return OK / SINGULAR_* / BRANCH_SWITCHED 成功；其余失败（见 KinematicsStatus）
   tl::KinematicsStatus ik(const Pose& pose, const std::vector<double>& ref_joints_deg, int form, double arm_angle_rad,
-                          bool lock_form, std::array<double, 7>& joints_deg, int& axes) const noexcept;
+                          bool lock_form, std::array<double, 7>& joints_deg, int& axes,
+                          int& resolved_form) const noexcept;
 
   /// @brief 关节角 (deg) → 臂角 ψ (rad)；仅 7 轴。
   tl::KinematicsStatus arm_angle_of(const std::vector<double>& joints_deg, double& arm_angle_rad) const noexcept;

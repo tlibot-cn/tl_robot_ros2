@@ -320,11 +320,13 @@ void handle_ik_service(DriverNode& node, const std::shared_ptr<tl_ros2_interface
   const LocalKinematics::Pose local_pose{pose[0], pose[1], pose[2], pose[3], pose[4], pose[5]};
   std::array<double, kMaxJoints> local_joints_deg{};
   int axes = 0;
+  int resolved_form = 0;
   // 7 轴把 arm_angle 当 ψ 硬约束；6 轴由封装内部忽略。
   const tl::KinematicsStatus status = local.ik(local_pose, reference_pos, request->form,
                                                request->pose.arm_angle, request->lock_form,
-                                               local_joints_deg, axes);
+                                               local_joints_deg, axes, resolved_form);
   response->status = static_cast<int>(status);
+  response->resolved_form = resolved_form;
   // axes=0 表示求解器未写出任何解（失败时 SDK 不改写出参）；成功状态一律写出 axes=6/7。
   if (axes == 0)
   {

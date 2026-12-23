@@ -292,9 +292,11 @@ tl::KinematicsStatus LocalKinematics::fk(const std::vector<double>& joints_deg, 
 
 tl::KinematicsStatus LocalKinematics::ik(const Pose& pose, const std::vector<double>& ref_joints_deg, int form,
                                          double arm_angle_rad, bool lock_form,
-                                         std::array<double, 7>& joints_deg, int& axes) const noexcept
+                                         std::array<double, 7>& joints_deg, int& axes,
+                                         int& resolved_form) const noexcept
 {
   axes = 0;
+  resolved_form = (form >= 1 && form <= 8) ? form : 0;
   if (!available_ || ref_joints_deg.size() < static_cast<std::size_t>(dof_))
   {
     return tl::KinematicsStatus::PARAM_ERR;
@@ -371,6 +373,7 @@ tl::KinematicsStatus LocalKinematics::ik(const Pose& pose, const std::vector<dou
       }
     }
   }
+  resolved_form = (options.form >= 1 && options.form <= 8) ? options.form : 0;
   const tl::KinematicsStatus status = kin7_->ik(pose, q, ref, options);
   if (status >= tl::KinematicsStatus::OK && status <= tl::KinematicsStatus::BRANCH_SWITCHED)
   {
