@@ -8,7 +8,9 @@
 #include <cctype>
 #include <cmath>
 #include <cstddef>
+#include <limits>
 #include <string>
+#include <vector>
 
 #include "arm_client.hpp"
 #include "convert/units.hpp"
@@ -329,6 +331,45 @@ tl::KinematicsStatus LocalKinematics::ik(const Pose& pose, const std::vector<dou
   if (lock_form)
   {
     options.branch_policy = tl::BranchPolicy::LOCK_FORM;
+    // 参考关节处于分支重合/腕奇异位形时，SDK 的 LOCK_FORM 会退化为 NEAREST 选支，
+    // 可能在无提示的情况下换支。这里先用参考关节自身位姿枚举候选，找出最接近参考
+    // 解的 form，改为显式指定 form，保证锁定期间分支唯一。
+    if (options.form == 0 && std::isfinite(arm_angle_rad))
+    {
+      tl::RobotModel<7>::Poses ref_pose{};
+      if (kin7_->fk(ref, ref_pose) == tl::KinematicsStatus::OK)
+      {
+        std::vector<tl::IKSolution> candidates;
+        candidates.reserve(tl::kMaxBranches);
+        const tl::KinematicsStatus all_status =
+            kin7_->ik_all(ref_pose, candidates, arm_angle_rad, false);
+        if ((all_status == tl::KinematicsStatus::OK ||
+             all_status == tl::KinematicsStatus::SINGULAR_WRIST) &&
+            !candidates.empty())
+        {
+          double best_dist = std::numeric_limits<double>::infinity();
+          int best_form = 0;
+          for (const tl::IKSolution& candidate : candidates)
+          {
+            double dist = 0.0;
+            for (int i = 0; i < 7; ++i)
+            {
+              const double diff = std::remainder(candidate.q[i] - ref[i], 360.0);
+              dist = std::max(dist, std::abs(diff));
+            }
+            if (dist < best_dist)
+            {
+              best_dist = dist;
+              best_form = candidate.form;
+            }
+          }
+          if (best_form >= 1 && best_form <= 8 && best_dist < 5.0)
+          {
+            options.form = best_form;
+          }
+        }
+      }
+    }
   }
   const tl::KinematicsStatus status = kin7_->ik(pose, q, ref, options);
   if (status >= tl::KinematicsStatus::OK && status <= tl::KinematicsStatus::BRANCH_SWITCHED)
